@@ -1,7 +1,7 @@
 # StreamView Analytics: calidad sin visibilidad
 
 Proyecto del ramo ADY1104 Visualización de Datos (Duoc UC), caso semestral StreamView Analytics.
-Equipo EFT: Bastián Roman e Ignacio Gómez. En las evaluaciones EP1 a EP6 participó también Vicente Contreras.
+Equipo: Bastián Roman, Ignacio Gómez y Vicente Contreras.
 
 StreamView tiene contenido muy bien valorado que su audiencia no está viendo. De los 7.973 títulos con valoración de 7 o más (y al menos 10 votos), 5.256 están fuera del 25% más popular de su tipo. Este repositorio tiene todo lo necesario para reproducir ese análisis y el dashboard que lo comunica.
 

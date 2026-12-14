@@ -16,6 +16,10 @@ El dashboard está guardado como proyecto de Power BI (`StreamView.pbip`). Es un
 5. Presiona Aplicar cambios o Actualizar. Se cargan cinco tablas: Catalogo, Generos, Paises, CalidadDatos y Decisiones.
 6. Guarda. Para entregar una copia en un solo archivo, usa Archivo > Guardar como > `StreamView.pbix`.
 
+## Solo para verlo
+
+Abre `dashboard/powerbi/StreamView.pbix`: trae los datos cargados y no hay que cambiar el parámetro. En Power BI Desktop los botones del navegador de arriba se usan con Ctrl + clic; también puedes cambiar de página con las pestañas de abajo.
+
 ## Actualización mensual
 
 1. Reemplaza los dos CSV de `data/raw/` por los del nuevo mes, con los mismos nombres de archivo.
