@@ -304,16 +304,6 @@ cultureInfo es-ES
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Valoración promedio": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -578,7 +568,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Año de estreno": {
+			          "Año": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -588,7 +578,7 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
-			          "Año": {
+			          "Año de estreno": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -902,7 +892,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Popularidad (pctl)": {
+			          "Percentil": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

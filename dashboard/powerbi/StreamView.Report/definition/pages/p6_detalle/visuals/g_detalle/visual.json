@@ -570,7 +570,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla con el detalle de los títulos filtrados'"
+                  "Value": "'Tabla con todos los títulos que cumplen los filtros: tipo, año, género, idioma, segmento, valoración, votos y percentil de popularidad.'"
                 }
               }
             }

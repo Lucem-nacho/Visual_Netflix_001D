@@ -1,8 +1,8 @@
-relationship 7ea55744-24bb-49b9-abcc-419ba8eea280
+relationship d30eca68-386f-4967-b02a-050f3017ef25
 	fromColumn: Generos.content_id
 	toColumn: Catalogo.content_id
 
-relationship c1ef6313-f666-43ec-80ac-f80d30ee9c84
+relationship 767bed8e-3ff2-473a-a8be-f3141d915b2b
 	fromColumn: Paises.content_id
 	toColumn: Catalogo.content_id
 

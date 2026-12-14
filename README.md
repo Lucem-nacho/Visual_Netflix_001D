@@ -1,7 +1,7 @@
 # StreamView Analytics: calidad sin visibilidad
 
 Proyecto del ramo ADY1104 Visualización de Datos (Duoc UC), caso semestral StreamView Analytics.
-Equipo: Bastián Roman, Ignacio Gómez y Vicente Contreras.
+Equipo EFT: Bastián Roman e Ignacio Gómez. En las evaluaciones EP1 a EP6 participó también Vicente Contreras.
 
 StreamView tiene contenido muy bien valorado que su audiencia no está viendo. De los 7.973 títulos con valoración de 7 o más (y al menos 10 votos), 5.256 están fuera del 25% más popular de su tipo. Este repositorio tiene todo lo necesario para reproducir ese análisis y el dashboard que lo comunica.
 
@@ -10,6 +10,7 @@ StreamView tiene contenido muy bien valorado que su audiencia no está viendo. D
 | EP1 | Limpieza y EDA del catálogo de películas; dashboard en Looker Studio |
 | EP2 | Integración de películas y series (31.991 títulos), dashboard de 5 páginas en Looker Studio, informe, infografía y storytelling |
 | EP5 y EP6 | Dashboard migrado a Power BI con 6 páginas, evaluación crítica (sesgos, sensibilidad, accesibilidad), informe final y presentación |
+| EFT | Versión final con la retroalimentación de la EP5 aplicada: dispersión con el mismo criterio que la tabla, transparencia, textos sin cortes, texto alternativo dinámico y capturas en alta resolución |
 
 ## Estructura
 
@@ -37,7 +38,8 @@ Visual_Netflix_001D/
 │   ├── GUIA_POWER_BI.md          cómo abrir, actualizar y publicar el dashboard
 │   └── GUIA_LOOKER_STUDIO.md     versión EP2 en Looker Studio (referencia)
 ├── images/                       figuras EP2 y EP3, infografía y capturas del dashboard
-├── reports/                      informe ejecutivo (PDF y Word), presentación (PPTX y PDF) y dashboard en PDF
+├── reports/                      informe ejecutivo EFT (PDF y Word), presentación EFT (PPTX y PDF),
+│                                 resumen ejecutivo y dashboard en PDF; entregas_anteriores/ guarda EP5 y EP6
 ├── requirements.txt
 └── README.md
 ```

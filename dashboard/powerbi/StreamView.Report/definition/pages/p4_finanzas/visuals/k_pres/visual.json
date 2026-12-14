@@ -179,8 +179,13 @@
           "properties": {
             "altText": {
               "expr": {
-                "Literal": {
-                  "Value": "'Tarjeta: Presupuesto medio (US$ M)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Catalogo"
+                    }
+                  },
+                  "Property": "Alt · Presupuesto promedio (US$ M)"
                 }
               }
             }

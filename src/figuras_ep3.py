@@ -112,7 +112,7 @@ s = d[d.tipo == "Serie"]
 cov = s.groupby("idioma_grupo").valoracion_confiable.apply(lambda x: (x == "Sí").mean()).sort_values()
 n = s.groupby("idioma_grupo").size()
 fig, ax = plt.subplots(figsize=(10, 4.4))
-cols = [SER if k in ("Chino (mandarín)", "Francés", "Otros") else "#F3C4A4" for k in cov.index]
+cols = [SER if k in ("Chino", "Francés", "Otros") else "#F3C4A4" for k in cov.index]
 ax.barh(cov.index, cov.values, color=cols, height=0.62)
 for yi, (k, v) in enumerate(cov.items()):
     ax.text(v + 0.01, yi, f"{v*100:.0f}%  ({n[k]:,} series)".replace(",", "."), va="center", fontsize=10, color=TXT)

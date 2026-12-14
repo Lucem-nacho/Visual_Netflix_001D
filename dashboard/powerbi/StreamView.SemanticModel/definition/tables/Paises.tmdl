@@ -1,20 +1,20 @@
 table Paises
-	lineageTag: 083734e2-2f9d-4787-aa70-64a186ffd63a
+	lineageTag: 62520cbe-9d4a-4e30-a410-6af521db1926
 
 	measure 'Contenidos por país' = DISTINCTCOUNT(Paises[content_id])
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: e40fd741-f887-4ef9-aa3d-839654862ef5
+		lineageTag: 96a91957-bb2b-4c78-bfc4-18bde998b807
 
 	measure 'Países productores' = DISTINCTCOUNT(Paises[pais])
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: 9c314eef-ec71-4fe5-94a8-ae5d1d87f06c
+		lineageTag: e6762c2d-51b1-4e92-b62a-19a2c8586434
 
 	column content_id
 		dataType: string
 		isHidden
-		lineageTag: 098c2b34-48a3-4ced-9a5a-a0ead22f58cd
+		lineageTag: da2fb37f-8314-4243-b5ec-345ef4d7bf50
 		summarizeBy: none
 		sourceColumn: content_id
 
@@ -22,7 +22,7 @@ table Paises
 
 	column pais
 		dataType: string
-		lineageTag: b67f91d5-34d8-4283-8f8f-eaa73918aa0e
+		lineageTag: 62cd891c-08cc-4b79-af81-e63d510123a3
 		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: pais

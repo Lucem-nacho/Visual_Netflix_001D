@@ -394,7 +394,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de columnas con el porcentaje de películas que recupera su inversión por rango de presupuesto'"
+                  "Value": "'Columnas por rango de presupuesto. Recupera su inversión el 56% de las películas entre US$1 y 10 M y el 87% de las de más de US$100 M.'"
                 }
               }
             }

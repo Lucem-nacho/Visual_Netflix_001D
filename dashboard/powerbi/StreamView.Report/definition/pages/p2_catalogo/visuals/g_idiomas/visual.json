@@ -3,9 +3,9 @@
   "name": "g_idiomas",
   "position": {
     "x": 636,
-    "y": 528,
+    "y": 500,
     "z": 10000,
-    "height": 176,
+    "height": 204,
     "width": 620,
     "tabOrder": 10000
   },
@@ -480,7 +480,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Columnas agrupadas con el porcentaje de películas y series por idioma'"
+                  "Value": "'Columnas por idioma. El 60% de las películas está en inglés; en series, chino, japonés y coreano suman 36% y superan al inglés.'"
                 }
               }
             }

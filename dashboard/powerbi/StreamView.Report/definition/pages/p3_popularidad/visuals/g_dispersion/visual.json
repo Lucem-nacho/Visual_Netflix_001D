@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "g_dispersion",
   "position": {
     "x": 24,
     "y": 228,
     "z": 11000,
-    "height": 240,
+    "height": 476,
     "width": 600,
     "tabOrder": 11000
   },
@@ -160,7 +160,7 @@
             "start": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "3D"
                 }
               }
             },
@@ -202,6 +202,26 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "markers": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
+                }
+              }
+            },
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -430,7 +450,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hay casi el doble de joyas ocultas (5.256) que de estrellas (2.717)'"
+                  "Value": "'Con 100 votos o más hay más joyas ocultas (2.636) que estrellas (2.033)'"
                 }
               }
             },
@@ -482,7 +502,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada punto es un contenido con 200 votos o más · morado: joya oculta · verde: estrella'"
+                  "Value": "'Mismo criterio que la tabla de joyas · valoración desde 3 · color intenso = más títulos'"
                 }
               }
             },
@@ -575,7 +595,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de dispersión de popularidad relativa frente a valoración, coloreado por segmento'"
+                  "Value": "'Dispersión de popularidad (percentil) y valoración para títulos con 100 votos o más. Hay 2.636 joyas ocultas en morado y 2.033 estrellas en verde; las joyas se valoran casi igual con menos popularidad.'"
                 }
               }
             }
@@ -588,7 +608,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_votos200",
+        "name": "f_votos100",
         "field": {
           "Column": {
             "Expression": {
@@ -626,7 +646,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "200L"
+                      "Value": "100L"
                     }
                   }
                 }

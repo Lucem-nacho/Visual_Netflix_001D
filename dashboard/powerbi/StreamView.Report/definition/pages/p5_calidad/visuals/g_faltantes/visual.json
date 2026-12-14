@@ -125,6 +125,13 @@
                   "Value": "4L"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
             }
           }
         }
@@ -480,7 +487,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barras agrupadas con el porcentaje de valores faltantes por variable en películas y series'"
+                  "Value": "'Barras de valores faltantes por variable. Las series tienen más vacíos: 69% sin director y 20% sin descripción; la duración de las películas está 100% vacía.'"
                 }
               }
             }

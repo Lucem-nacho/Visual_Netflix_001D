@@ -179,8 +179,13 @@
           "properties": {
             "altText": {
               "expr": {
-                "Literal": {
-                  "Value": "'Tarjeta: joyas ocultas en la selección'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Catalogo"
+                    }
+                  },
+                  "Property": "Alt · Joyas ocultas"
                 }
               }
             }

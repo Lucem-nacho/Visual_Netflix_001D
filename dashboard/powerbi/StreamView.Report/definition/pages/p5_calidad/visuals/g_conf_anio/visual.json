@@ -476,7 +476,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de líneas con el porcentaje de contenidos con valoración confiable por año'"
+                  "Value": "'Líneas del porcentaje con 10 votos o más por año. Entre 82% y 98% de las películas y entre 30% y 50% de las series; los estrenos de 2025 casi no tienen votos.'"
                 }
               }
             }

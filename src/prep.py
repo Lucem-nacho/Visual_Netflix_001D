@@ -189,7 +189,8 @@ def integrar(movies: pd.DataFrame, series: pd.DataFrame) -> pd.DataFrame:
 
     # Columnas de apoyo para el dashboard en Power BI (orden de leyendas y rankings por tipo)
     out["segmento_orden"] = out["segmento"].map(ORDEN_SEGMENTO)
-    out["idioma_grupo"] = np.where(out["idioma"].isin(IDIOMAS_PRINCIPALES), out["idioma"], "Otros")
+    out["idioma_grupo"] = np.where(out["idioma"].isin(IDIOMAS_PRINCIPALES),
+                                   out["idioma"].replace({"Chino (mandarín)": "Chino"}), "Otros")  # etiqueta corta para los ejes
     out["ranking_popularidad_tipo"] = (out.groupby("tipo")["popularidad"]
                                           .rank(ascending=False, method="first").astype(int))
 

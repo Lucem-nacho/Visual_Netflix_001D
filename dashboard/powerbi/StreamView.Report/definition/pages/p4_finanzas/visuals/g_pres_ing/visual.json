@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "g_pres_ing",
   "position": {
     "x": 24,
@@ -28,46 +28,8 @@
               },
               "queryRef": "Catalogo.content_id",
               "nativeQueryRef": "content_id",
-              "displayName": "Película",
-              "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Catalogo"
-                    }
-                  },
-                  "Property": "Presupuesto (US$ M)"
-                }
-              },
-              "queryRef": "Catalogo.Presupuesto (US$ M)",
-              "nativeQueryRef": "Presupuesto (US$ M)",
-              "displayName": "Presupuesto (US$ M, log)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Catalogo"
-                    }
-                  },
-                  "Property": "Ingresos (US$ M)"
-                }
-              },
-              "queryRef": "Catalogo.Ingresos (US$ M)",
-              "nativeQueryRef": "Ingresos (US$ M)",
-              "displayName": "Ingresos (US$ M, log)"
+              "active": true,
+              "displayName": "Película"
             }
           ]
         },
@@ -102,6 +64,45 @@
               "queryRef": "Catalogo.roi",
               "nativeQueryRef": "roi",
               "displayName": "ROI"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Catalogo"
+                    }
+                  },
+                  "Property": "Presupuesto (US$ M)"
+                }
+              },
+              "queryRef": "Catalogo.Presupuesto (US$ M)",
+              "nativeQueryRef": "Presupuesto (US$ M)",
+              "active": true,
+              "displayName": "Presupuesto (US$ M, log)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Catalogo"
+                    }
+                  },
+                  "Property": "Ingresos (US$ M)"
+                }
+              },
+              "queryRef": "Catalogo.Ingresos (US$ M)",
+              "nativeQueryRef": "Ingresos (US$ M)",
+              "displayName": "Ingresos (US$ M, log)"
             }
           ]
         }
@@ -367,7 +368,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de dispersión de presupuesto frente a ingresos en escala logarítmica'"
+                  "Value": "'Dispersión de presupuesto e ingresos en escala logarítmica para 3.540 películas. Más presupuesto se asocia a más ingresos, pero el 37% no recupera su inversión.'"
                 }
               }
             }

@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 37.999999999999972
+          },
+          "nodeIndex": "CalidadDatos",
+          "nodeLineageTag": "093d9aff-32b9-4f06-b2ae-403371eefd4f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.1847511806298,
+            "y": -50
+          },
+          "nodeIndex": "Catalogo",
+          "nodeLineageTag": "f6b55942-3297-4669-8e5a-1c340b24c680",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3616394153598,
+            "y": 61.999999999999972
+          },
+          "nodeIndex": "Decisiones",
+          "nodeLineageTag": "39333571-3525-4bd2-afe8-6490099cb201",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36163941535983,
+            "y": 1.324992632435098
+          },
+          "nodeIndex": "Generos",
+          "nodeLineageTag": "668e5e22-153f-4435-9870-66e060af8e8a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -6.9348908226580193
+          },
+          "nodeIndex": "Paises",
+          "nodeLineageTag": "083734e2-2f9d-4787-aa70-64a186ffd63a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

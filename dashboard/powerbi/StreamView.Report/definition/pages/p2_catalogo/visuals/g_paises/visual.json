@@ -5,7 +5,7 @@
     "x": 636,
     "y": 228,
     "z": 11000,
-    "height": 288,
+    "height": 262,
     "width": 620,
     "tabOrder": 11000
   },
@@ -123,6 +123,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8L"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
                 }
               }
             }
@@ -356,7 +363,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'6 países con más títulos · una coproducción cuenta en cada país'"
+                  "Value": "'5 países con más títulos · una coproducción cuenta en cada país'"
                 }
               }
             },
@@ -449,7 +456,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barras apiladas con los seis países con más contenidos, separados en películas y series'"
+                  "Value": "'Barras de los 5 países con más títulos. Estados Unidos está en un tercio del catálogo; Japón, China y Corea aportan sobre todo series.'"
                 }
               }
             }
@@ -462,7 +469,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_top6_paises",
+        "name": "f_top5_paises",
         "field": {
           "Column": {
             "Expression": {
@@ -518,7 +525,7 @@
                         }
                       }
                     ],
-                    "Top": 6
+                    "Top": 5
                   }
                 }
               },

@@ -780,7 +780,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Joyas: 15% de las películas y 18% de las series. Estrella y joya: valoración ≥ 7 con ≥ 10 votos'"
+                  "Value": "'Joyas: 15% de las películas y 18% de las series · nota ≥ 7 con 10 votos o más'"
                 }
               }
             },
@@ -873,7 +873,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barras 100% apiladas con la distribución de segmentos en películas y series'"
+                  "Value": "'Barras 100% por tipo. 16% del catálogo son joyas ocultas: 15% de las películas y 18% de las series. Estrellas: 8% y 9%. El 62% de las series no tiene votos suficientes.'"
                 }
               }
             }

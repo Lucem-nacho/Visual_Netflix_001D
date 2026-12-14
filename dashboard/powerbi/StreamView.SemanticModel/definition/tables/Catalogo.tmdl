@@ -1,134 +1,209 @@
 table Catalogo
-	lineageTag: f6b55942-3297-4669-8e5a-1c340b24c680
+	lineageTag: 47a2492c-c730-4ffc-8323-3ed20fc6526a
 
 	/// Contenidos únicos (una fila por content_id)
 	measure Contenidos = COUNTROWS(Catalogo)
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: 44b4774a-88db-4b12-81c5-9e4e8e6bc16c
+		lineageTag: e543266a-f5e6-49cc-8630-4098c963177a
 
-	measure 'Películas' = CALCULATE(COUNTROWS(Catalogo), Catalogo[tipo] = "Película")
+	measure Películas = CALCULATE(COUNTROWS(Catalogo), Catalogo[tipo] = "Película")
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: 1d9fb2f3-1bc2-4c7c-9866-052d6742e95a
+		lineageTag: cea7de79-c44e-4959-bab0-6dda657a15de
 
 	measure Series = CALCULATE(COUNTROWS(Catalogo), Catalogo[tipo] = "Serie")
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: 1f5f9883-518e-4d54-8633-3c153ba604c3
+		lineageTag: c213054e-e194-4575-8eed-6dfc3be9caad
 
 	measure Idiomas = DISTINCTCOUNT(Catalogo[idioma_codigo])
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: 369ee839-54b7-4d62-99bb-7737ea41593d
+		lineageTag: 4a7fc40e-e4ea-4797-abab-9a687af2c5af
 
 	/// Participación de cada grupo de idioma dentro de su tipo de contenido
 	measure '% del tipo' = DIVIDE([Contenidos], CALCULATE([Contenidos], REMOVEFILTERS(Catalogo[idioma_grupo])))
 		formatString: 0.0%
 		displayFolder: Catálogo
-		lineageTag: aa5347d4-9449-46e0-8888-d42b669dfd18
+		lineageTag: e0f712f6-b1fd-448f-8db4-1d2bf2847b51
 
 	/// Promedio de vote_average solo para contenidos con al menos 10 votos
 	measure 'Valoración promedio' = AVERAGE(Catalogo[valoracion_valida])
 		formatString: 0.00
 		displayFolder: Valoración
-		lineageTag: 362feb29-23e2-4ee7-a9e2-89357ac40263
+		lineageTag: 367f54b0-1de0-4baf-b8eb-480c0d6f8fb2
 
 	measure 'Contenidos con valoración confiable' = CALCULATE(COUNTROWS(Catalogo), Catalogo[valoracion_confiable] = "Sí")
 		formatString: #,0
 		displayFolder: Valoración
-		lineageTag: dd8845cb-a30e-4c3f-8790-70ac50499bf8
+		lineageTag: fefab976-1714-4a12-8206-dc02c95b6ba6
 
 	measure '% valoración confiable' = DIVIDE([Contenidos con valoración confiable], [Contenidos])
 		formatString: 0.0%
 		displayFolder: Valoración
-		lineageTag: 18bec458-4684-48d3-b85f-4dc5735928ef
+		lineageTag: 4aa8e5c3-ce94-4763-bd5d-00045cae589b
 
 	measure Estrellas = CALCULATE(COUNTROWS(Catalogo), Catalogo[segmento] = "Estrella")
 		formatString: #,0
 		displayFolder: Segmentos
-		lineageTag: 58c1587e-df5e-42fc-ad47-2ba8624694d9
+		lineageTag: b2856268-1cb0-47db-a743-39427bc0e8be
 
 	measure 'Joyas ocultas' = CALCULATE(COUNTROWS(Catalogo), Catalogo[segmento] = "Joya oculta")
 		formatString: #,0
 		displayFolder: Segmentos
-		lineageTag: 1823056a-509e-4c69-97f0-a97f0527147c
+		lineageTag: 006bc2c1-f762-4d94-bef9-e8459c9d1bb6
 
 	measure 'Joyas con 100+ votos' = CALCULATE(COUNTROWS(Catalogo), Catalogo[segmento] = "Joya oculta", Catalogo[votos] >= 100)
 		formatString: #,0
 		displayFolder: Segmentos
-		lineageTag: f758f6b7-1a26-4354-bd16-b776505621e1
+		lineageTag: bc358e4b-a17d-46fe-83dc-632b46c8031d
 
 	measure '% joyas ocultas' = DIVIDE([Joyas ocultas], [Contenidos])
 		formatString: 0.0%
 		displayFolder: Segmentos
-		lineageTag: 09ecdac9-cd41-410d-92e9-658a193a1dd3
+		lineageTag: 908732f5-a4c5-4b46-bb17-babc81b0f09a
 
 	measure 'Joyas sobre bien valorados' = DIVIDE([Joyas ocultas], [Joyas ocultas] + [Estrellas])
 		formatString: 0.0%
 		displayFolder: Segmentos
-		lineageTag: f1d82954-78ce-410f-881a-1b548cc70219
+		lineageTag: ace027cc-1e95-4e2c-b80a-ac11d7344dc7
 
 	measure 'Percentil de popularidad' = AVERAGE(Catalogo[popularidad_percentil])
 		formatString: 0.0
 		displayFolder: Popularidad
-		lineageTag: f5646dcb-3746-431c-b9d0-a9ff81e0dd12
+		lineageTag: 73956503-c305-4019-87b1-77f4b21dab74
 
 	measure 'Percentil de popularidad mediano' = MEDIAN(Catalogo[popularidad_percentil])
 		formatString: 0.0
 		displayFolder: Popularidad
-		lineageTag: e9c4cfeb-36e7-445c-89dc-fff02eea0a89
+		lineageTag: da06464a-ba17-44e1-930e-d4b779cfadee
 
 	measure 'Películas con datos financieros' = CALCULATE(COUNTROWS(Catalogo), Catalogo[datos_financieros] = "Sí")
 		formatString: #,0
 		displayFolder: Finanzas
-		lineageTag: 678480ad-eea4-4600-84eb-52ac61b5c8b5
+		lineageTag: 4ab12a9d-350f-4e97-b135-b4f1d79c833c
 
 	measure 'Cobertura financiera' = DIVIDE([Películas con datos financieros], [Películas])
 		formatString: 0.0%
 		displayFolder: Finanzas
-		lineageTag: 4a913cbe-5808-43f3-93bd-b58fb56717e0
+		lineageTag: 7d199223-cae0-4d15-a79b-3b6afe6c4a40
 
 	measure 'Presupuesto promedio (US$ M)' = DIVIDE(CALCULATE(AVERAGE(Catalogo[presupuesto_usd]), Catalogo[datos_financieros] = "Sí"), 1000000)
 		formatString: 0.0
 		displayFolder: Finanzas
-		lineageTag: abfecfc4-4759-43c8-a165-062c66b94b84
+		lineageTag: 8cc3765d-3fd2-41c3-a38e-36987a49ceb0
 
 	measure 'Ingresos promedio (US$ M)' = DIVIDE(CALCULATE(AVERAGE(Catalogo[ingresos_usd]), Catalogo[datos_financieros] = "Sí"), 1000000)
 		formatString: 0.0
 		displayFolder: Finanzas
-		lineageTag: 2c643e17-55db-40b2-a8ee-36e16d8e52ec
-
-	/// Presupuesto en millones, solo películas con ROI calculable e ingresos de al menos US$10 mil
-	measure 'Presupuesto (US$ M)' = DIVIDE(CALCULATE(AVERAGE(Catalogo[presupuesto_usd]), Catalogo[presupuesto_usd] >= 1000000, Catalogo[ingresos_usd] >= 10000), 1000000)
-		formatString: #,0.###
-		displayFolder: Finanzas
-		lineageTag: a66b174b-f92f-4a09-9a42-f2728e74e955
-
-	measure 'Ingresos (US$ M)' = DIVIDE(CALCULATE(AVERAGE(Catalogo[ingresos_usd]), Catalogo[presupuesto_usd] >= 1000000, Catalogo[ingresos_usd] >= 10000), 1000000)
-		formatString: #,0.###
-		displayFolder: Finanzas
-		lineageTag: bc4e1bab-dca3-447e-b06b-f131e7cc714b
+		lineageTag: 9db844aa-5adf-46bb-98f6-aaa08067434d
 
 	/// Mediana de ingresos / presupuesto, presupuesto >= US$1 M
 	measure 'ROI mediano' = MEDIAN(Catalogo[roi])
 		formatString: 0.00
 		displayFolder: Finanzas
-		lineageTag: 5200a84a-2592-43e8-9b09-bdf8b3e632d0
+		lineageTag: 30d8b69a-fb3c-4ffa-be42-a59cfa52ffd5
 
 	measure 'Películas con ROI' = CALCULATE(COUNTROWS(Catalogo), NOT ISBLANK(Catalogo[roi]))
 		formatString: #,0
 		displayFolder: Finanzas
-		lineageTag: c148d3a8-eaeb-4617-8fa1-87617fa07628
+		lineageTag: d1c79508-0c58-4457-9708-a49172d85203
 
 	measure '% recupera inversión' = DIVIDE(CALCULATE(COUNTROWS(Catalogo), Catalogo[roi] >= 1), [Películas con ROI])
 		formatString: 0.0%
 		displayFolder: Finanzas
-		lineageTag: c5b41499-afe4-47b3-8f43-d7e1c6444377
+		lineageTag: 405ee7b1-6674-43be-a170-b4cf6239a040
+
+	/// Presupuesto en millones, solo películas con ROI calculable e ingresos de al menos US$10 mil
+	measure 'Presupuesto (US$ M)' = DIVIDE(CALCULATE(AVERAGE(Catalogo[presupuesto_usd]), Catalogo[presupuesto_usd] >= 1000000, Catalogo[ingresos_usd] >= 10000), 1000000)
+		formatString: #,0.###
+		displayFolder: Finanzas
+		lineageTag: 8c910d78-6035-4fcf-9a8d-1c1505dc29de
+
+	measure 'Ingresos (US$ M)' = DIVIDE(CALCULATE(AVERAGE(Catalogo[ingresos_usd]), Catalogo[presupuesto_usd] >= 1000000, Catalogo[ingresos_usd] >= 10000), 1000000)
+		formatString: #,0.###
+		displayFolder: Finanzas
+		lineageTag: add3cf13-5019-47ce-9485-fbb41aaf9333
+
+	/// Texto alternativo dinámico de la tarjeta Contenidos
+	measure 'Alt · Contenidos' = "Contenidos: " & FORMAT([Contenidos], "#,0") & " títulos (" & FORMAT([Películas], "#,0") & " películas y " & FORMAT([Series], "#,0") & " series)"
+		displayFolder: Accesibilidad
+		lineageTag: 9bf0e883-dd11-43ac-b571-1f130985a6c0
+
+	/// Texto alternativo dinámico de la tarjeta Valoración promedio
+	measure 'Alt · Valoración promedio' = "Valoración promedio: " & FORMAT([Valoración promedio], "0.00") & " sobre 10, calculada solo con títulos de 10 votos o más"
+		displayFolder: Accesibilidad
+		lineageTag: 2b493d6f-f856-4aa7-be05-24087e92f5a1
+
+	/// Texto alternativo dinámico de la tarjeta % valoración confiable
+	measure 'Alt · % valoración confiable' = "Valoración confiable: el " & FORMAT([% valoración confiable], "0.0%") & " de los títulos tiene 10 votos o más; el resto no se evalúa"
+		displayFolder: Accesibilidad
+		lineageTag: 358c58e1-23a7-431c-a073-c29e3611a01f
+
+	/// Texto alternativo dinámico de la tarjeta Joyas ocultas
+	measure 'Alt · Joyas ocultas' = "Joyas ocultas: " & FORMAT([Joyas ocultas], "#,0") & ", el " & FORMAT([Joyas sobre bien valorados], "0%") & " de lo bien valorado está fuera del 25% más popular de su tipo"
+		displayFolder: Accesibilidad
+		lineageTag: 817d7533-ae10-408f-b04e-fe2325024d23
+
+	/// Texto alternativo dinámico de la tarjeta Estrellas
+	measure 'Alt · Estrellas' = "Estrellas: " & FORMAT([Estrellas], "#,0") & " títulos con valoración de 7 o más dentro del 25% más popular de su tipo"
+		displayFolder: Accesibilidad
+		lineageTag: 4aece4ba-8c04-48d7-b5ba-ba192f27fcf3
+
+	/// Texto alternativo dinámico de la tarjeta Joyas con 100+ votos
+	measure 'Alt · Joyas con 100+ votos' = "Joyas con 100 votos o más: " & FORMAT([Joyas con 100+ votos], "#,0") & " candidatas para campañas de Marketing"
+		displayFolder: Accesibilidad
+		lineageTag: 501d042d-44ee-483b-be7f-4b5e20ef2b31
+
+	/// Texto alternativo dinámico de la tarjeta Cobertura financiera
+	measure 'Alt · Cobertura financiera' = "Cobertura financiera: solo el " & FORMAT([Cobertura financiera], "0.0%") & " de las películas tiene presupuesto e ingresos"
+		displayFolder: Accesibilidad
+		lineageTag: 8e80b5ac-1b40-4d3e-9b2f-033d2ac01875
+
+	/// Texto alternativo dinámico de la tarjeta Idiomas
+	measure 'Alt · Idiomas' = "Idiomas originales: " & FORMAT([Idiomas], "#,0") & " idiomas en el catálogo"
+		displayFolder: Accesibilidad
+		lineageTag: ad42fc0e-50f4-44a4-a88e-27d56af8a79c
+
+	/// Texto alternativo dinámico de la tarjeta Países productores
+	measure 'Alt · Países productores' = "Países productores: " & FORMAT([Países productores], "#,0") & " países; una coproducción cuenta en cada país"
+		displayFolder: Accesibilidad
+		lineageTag: a204eb2f-4e0f-45e9-9618-cbe90c1b9882
+
+	/// Texto alternativo dinámico de la tarjeta Géneros armonizados
+	measure 'Alt · Géneros armonizados' = "Géneros: " & FORMAT([Géneros armonizados], "#,0") & " géneros armonizados en español"
+		displayFolder: Accesibilidad
+		lineageTag: c61b4345-6759-4145-949d-aac1daee53d7
+
+	/// Texto alternativo dinámico de la tarjeta Películas con datos financieros
+	measure 'Alt · Películas con datos financieros' = "Películas con datos financieros: " & FORMAT([Películas con datos financieros], "#,0") & ", el " & FORMAT([Cobertura financiera], "0%") & " de las películas"
+		displayFolder: Accesibilidad
+		lineageTag: 765b7e39-a2ab-4fea-be98-1f51551def9a
+
+	/// Texto alternativo dinámico de la tarjeta Presupuesto promedio (US$ M)
+	measure 'Alt · Presupuesto promedio (US$ M)' = "Presupuesto promedio: US$ " & FORMAT([Presupuesto promedio (US$ M)], "0.0") & " millones por película con datos"
+		displayFolder: Accesibilidad
+		lineageTag: b22360fc-f04f-4ddc-ba40-c3e25c76e063
+
+	/// Texto alternativo dinámico de la tarjeta Ingresos promedio (US$ M)
+	measure 'Alt · Ingresos promedio (US$ M)' = "Ingresos promedio: US$ " & FORMAT([Ingresos promedio (US$ M)], "0.0") & " millones por película con datos"
+		displayFolder: Accesibilidad
+		lineageTag: f4297f95-b736-435f-b119-380906f48a22
+
+	/// Texto alternativo dinámico de la tarjeta ROI mediano
+	measure 'Alt · ROI mediano' = "ROI mediano: " & FORMAT([ROI mediano], "0.00") & "; la película típica recauda " & FORMAT([ROI mediano], "0.0") & " veces su presupuesto"
+		displayFolder: Accesibilidad
+		lineageTag: 1c748e70-ec39-4a04-95de-4030a4d1dff5
+
+	/// Texto alternativo dinámico de la tarjeta % recupera inversión
+	measure 'Alt · % recupera inversión' = "Recupera su inversión: el " & FORMAT([% recupera inversión], "0.0%") & " de las películas con presupuesto de US$1 M o más"
+		displayFolder: Accesibilidad
+		lineageTag: cd272e14-09e2-41d6-8811-9e0e73634695
 
 	column content_id
 		dataType: string
-		lineageTag: 8c6123a0-e0eb-48cb-9eb2-519aa505b12a
+		lineageTag: a4db397e-59b8-43ed-b380-eedbbab08261
 		summarizeBy: none
 		sourceColumn: content_id
 
@@ -136,7 +211,7 @@ table Catalogo
 
 	column tipo
 		dataType: string
-		lineageTag: 2b83c419-4ab3-41f9-bab1-1cf7f3a7377a
+		lineageTag: f19f1a81-77a3-4261-ac00-8229dfdfbe45
 		summarizeBy: none
 		sourceColumn: tipo
 
@@ -144,7 +219,7 @@ table Catalogo
 
 	column titulo
 		dataType: string
-		lineageTag: 0f2d70f2-3129-4512-a337-a56759ba8363
+		lineageTag: 0e7c8ff4-17d1-46e8-86db-8c432d691a69
 		summarizeBy: none
 		sourceColumn: titulo
 
@@ -153,7 +228,7 @@ table Catalogo
 	column anio_estreno
 		dataType: int64
 		formatString: 0
-		lineageTag: f9dc45e6-8ff4-48be-98ac-101a70510d08
+		lineageTag: 4a68c1c4-71a3-40c8-91c9-f58379b40b08
 		summarizeBy: none
 		sourceColumn: anio_estreno
 
@@ -161,7 +236,7 @@ table Catalogo
 
 	column periodo
 		dataType: string
-		lineageTag: 7c4759f6-5abe-4db5-9659-f6b35ab99e62
+		lineageTag: 4794e386-8a76-4eee-914d-8e419ead0dcf
 		summarizeBy: none
 		sourceColumn: periodo
 
@@ -169,7 +244,7 @@ table Catalogo
 
 	column genero_principal
 		dataType: string
-		lineageTag: eaa8ca79-b4d7-403c-ae69-33dae8cc3f51
+		lineageTag: 75160634-c653-47b7-afbb-2dd6d689ea15
 		summarizeBy: none
 		sourceColumn: genero_principal
 
@@ -177,7 +252,7 @@ table Catalogo
 
 	column generos
 		dataType: string
-		lineageTag: ac4107b2-8b95-4d5f-ad2b-350d7e32f5ff
+		lineageTag: 32a0f115-9a7b-463c-9bdd-22ba371e2fab
 		summarizeBy: none
 		sourceColumn: generos
 
@@ -185,8 +260,8 @@ table Catalogo
 
 	column pais_principal
 		dataType: string
+		lineageTag: 60d983bf-e2ef-43db-ae66-8872e6174931
 		dataCategory: Country
-		lineageTag: 939a4d41-fd92-4ee4-95f4-93fe0c58bc74
 		summarizeBy: none
 		sourceColumn: pais_principal
 
@@ -194,7 +269,7 @@ table Catalogo
 
 	column coproduccion
 		dataType: string
-		lineageTag: eddd18a7-c468-4c30-9727-72012e11cce8
+		lineageTag: 0961824a-9112-4a8b-b62a-e9640d30ca3c
 		summarizeBy: none
 		sourceColumn: coproduccion
 
@@ -202,23 +277,15 @@ table Catalogo
 
 	column idioma
 		dataType: string
-		lineageTag: e1cb6e55-e7fe-40c6-98b6-de26402aa926
+		lineageTag: c4dd43cc-9854-4ba7-aa2b-7c48f05d6180
 		summarizeBy: none
 		sourceColumn: idioma
 
 		annotation SummarizationSetBy = Automatic
 
-	column idioma_codigo
-		dataType: string
-		lineageTag: bf8bdf4e-5c9d-4031-8e1a-c74f5d387e3d
-		summarizeBy: none
-		sourceColumn: idioma_codigo
-
-		annotation SummarizationSetBy = Automatic
-
 	column idioma_grupo
 		dataType: string
-		lineageTag: 4b7831b7-0e7a-4847-a6fc-08d5c9e266e2
+		lineageTag: 90002fe0-7e58-4e21-9236-c267fb9bcec4
 		summarizeBy: none
 		sourceColumn: idioma_grupo
 
@@ -226,7 +293,7 @@ table Catalogo
 
 	column director
 		dataType: string
-		lineageTag: 916d0397-42e2-4d39-95fc-54eadc1ec19f
+		lineageTag: 3ec33268-3460-42ff-97a9-ed11a95b743f
 		summarizeBy: none
 		sourceColumn: director
 
@@ -235,7 +302,7 @@ table Catalogo
 	column popularidad
 		dataType: double
 		formatString: 0.00
-		lineageTag: 12843ed2-458f-46ed-8d16-2495530368f0
+		lineageTag: 542aefd7-eb7a-4f37-8fb1-5f482612a844
 		summarizeBy: none
 		sourceColumn: popularidad
 
@@ -244,7 +311,7 @@ table Catalogo
 	column popularidad_percentil
 		dataType: double
 		formatString: 0.0
-		lineageTag: c80eac42-09be-4f77-9225-76d5c1e8a5f5
+		lineageTag: 2d25c06d-811f-4d26-a41b-24ee9aab6e8b
 		summarizeBy: none
 		sourceColumn: popularidad_percentil
 
@@ -253,7 +320,7 @@ table Catalogo
 	column votos
 		dataType: int64
 		formatString: #,0
-		lineageTag: 42488df1-14a1-4e97-9cd0-73d8b2ac1726
+		lineageTag: 425f0d26-48ee-4756-880a-d0758e0c1728
 		summarizeBy: none
 		sourceColumn: votos
 
@@ -261,7 +328,7 @@ table Catalogo
 
 	column valoracion_confiable
 		dataType: string
-		lineageTag: 8bf3f8d1-e9a7-482e-b4b2-ed5227758d0c
+		lineageTag: e330dfe4-0faf-4381-a7ce-39ee9c27c00a
 		summarizeBy: none
 		sourceColumn: valoracion_confiable
 
@@ -270,7 +337,7 @@ table Catalogo
 	column valoracion_valida
 		dataType: double
 		formatString: 0.00
-		lineageTag: 8f051548-b62e-490d-81de-a912e6bc4955
+		lineageTag: 5911b6bc-7341-4f20-9570-ab8320d67c62
 		summarizeBy: none
 		sourceColumn: valoracion_valida
 
@@ -278,7 +345,7 @@ table Catalogo
 
 	column segmento
 		dataType: string
-		lineageTag: 659cc7c2-76bd-4621-b5a9-818358219171
+		lineageTag: 90d60086-9641-4121-ac64-5fc400bb220a
 		summarizeBy: none
 		sourceColumn: segmento
 		sortByColumn: segmento_orden
@@ -287,9 +354,9 @@ table Catalogo
 
 	column segmento_orden
 		dataType: int64
-		formatString: 0
 		isHidden
-		lineageTag: 6b08a803-2bd5-4bcc-93d0-814a9b9b5633
+		formatString: 0
+		lineageTag: c6fc8520-20c5-4fdf-9e0a-d5969eefe70d
 		summarizeBy: none
 		sourceColumn: segmento_orden
 
@@ -298,7 +365,7 @@ table Catalogo
 	column ranking_popularidad_tipo
 		dataType: int64
 		formatString: 0
-		lineageTag: 8489301b-ee4f-4097-b623-9e55ee1a6a2f
+		lineageTag: 4f98bd9c-71f5-4a37-890b-b7c49fc09f77
 		summarizeBy: none
 		sourceColumn: ranking_popularidad_tipo
 
@@ -307,7 +374,7 @@ table Catalogo
 	column presupuesto_usd
 		dataType: double
 		formatString: #,0
-		lineageTag: 52b92af5-b442-4131-9cc7-6e0ff4efe041
+		lineageTag: b885d07a-8f2e-42b6-be97-4950a963cfd5
 		summarizeBy: none
 		sourceColumn: presupuesto_usd
 
@@ -316,7 +383,7 @@ table Catalogo
 	column ingresos_usd
 		dataType: double
 		formatString: #,0
-		lineageTag: 4a7705d5-dc10-4960-a34a-fa418b469f58
+		lineageTag: 2fa75955-18a9-4caa-b016-6bdbb744f90c
 		summarizeBy: none
 		sourceColumn: ingresos_usd
 
@@ -324,7 +391,7 @@ table Catalogo
 
 	column datos_financieros
 		dataType: string
-		lineageTag: 7b7e0b5e-0e08-4d6f-9473-c97f6b76122d
+		lineageTag: bff3a3d1-6f9e-4e66-a629-731261dee00e
 		summarizeBy: none
 		sourceColumn: datos_financieros
 
@@ -333,7 +400,7 @@ table Catalogo
 	column roi
 		dataType: double
 		formatString: 0.00
-		lineageTag: 93e9e4ea-73ce-4f8a-824c-b4a2af81b8c6
+		lineageTag: be65ae2b-793b-4fb9-b647-66b9a23d9b91
 		summarizeBy: none
 		sourceColumn: roi
 
@@ -341,7 +408,7 @@ table Catalogo
 
 	column resultado_financiero
 		dataType: string
-		lineageTag: 0ae2af99-f696-4889-8424-6e85e35fdc9d
+		lineageTag: d3843302-edbf-4fb9-bc57-2012daa5cdb4
 		summarizeBy: none
 		sourceColumn: resultado_financiero
 
@@ -349,7 +416,7 @@ table Catalogo
 
 	column rango_presupuesto
 		dataType: string
-		lineageTag: 32559ce1-4ac8-4e16-ac10-565a78889f6f
+		lineageTag: 888f976d-8413-4c41-9123-1d918d4d97fa
 		summarizeBy: none
 		sourceColumn: rango_presupuesto
 		sortByColumn: rango_orden
@@ -358,11 +425,19 @@ table Catalogo
 
 	column rango_orden
 		dataType: int64
-		formatString: 0
 		isHidden
-		lineageTag: ed43f71b-a479-4ea9-95eb-9d5cba9a13f1
+		formatString: 0
+		lineageTag: 4f1978e3-bb2a-4be9-8458-34aabf22a864
 		summarizeBy: none
 		sourceColumn: rango_orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idioma_codigo
+		dataType: string
+		lineageTag: d4fdcf38-9fa1-4f1f-a4ee-02ab564b27c1
+		summarizeBy: none
+		sourceColumn: idioma_codigo
 
 		annotation SummarizationSetBy = Automatic
 
@@ -379,3 +454,4 @@ table Catalogo
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

@@ -483,7 +483,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla de películas ordenadas por retorno sobre la inversión'"
+                  "Value": "'Tabla de las películas con mayor ROI. Los mayores retornos son de bajo presupuesto, entre US$1 y 4,5 M, y 4 de las 10 primeras son de terror.'"
                 }
               }
             }

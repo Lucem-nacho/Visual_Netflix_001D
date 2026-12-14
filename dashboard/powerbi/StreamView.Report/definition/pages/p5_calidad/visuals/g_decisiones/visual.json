@@ -396,7 +396,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla con los problemas de calidad encontrados y la decisión tomada en cada uno'"
+                  "Value": "'Tabla con las 11 decisiones de integración y calidad: problema encontrado y decisión tomada para cada tema.'"
                 }
               }
             }

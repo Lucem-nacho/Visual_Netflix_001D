@@ -1,14 +1,14 @@
 table CalidadDatos
-	lineageTag: 093d9aff-32b9-4f06-b2ae-403371eefd4f
+	lineageTag: 4375f945-4c6a-4c09-b33b-570d0641e6d8
 
 	measure '% de valores faltantes' = DIVIDE(SUM(CalidadDatos[pct_nulos]), 100)
 		formatString: 0%
 		displayFolder: Calidad
-		lineageTag: 25d1c8b8-e42f-4f8a-8436-1d3d13fe5155
+		lineageTag: a89bda95-d66e-4601-a53d-988a17fa90a1
 
 	column fuente
 		dataType: string
-		lineageTag: ab80b200-f054-486a-88c3-202b883c580b
+		lineageTag: 99406d07-3998-4185-9461-aa7823d011d0
 		summarizeBy: none
 		sourceColumn: fuente
 
@@ -16,7 +16,7 @@ table CalidadDatos
 
 	column variable
 		dataType: string
-		lineageTag: 8c560d41-2f3e-4cfe-b1ec-acdebf8e8f49
+		lineageTag: 98d4a9aa-636a-420f-8b98-bc3d82c79c41
 		summarizeBy: none
 		sourceColumn: variable
 
@@ -25,7 +25,7 @@ table CalidadDatos
 	column registros
 		dataType: int64
 		formatString: #,0
-		lineageTag: 9e20414e-898c-4709-9a03-57e65c3f2e6f
+		lineageTag: b3243f91-3b45-48e3-9451-d5e32e0255e7
 		summarizeBy: none
 		sourceColumn: registros
 
@@ -34,7 +34,7 @@ table CalidadDatos
 	column nulos
 		dataType: int64
 		formatString: #,0
-		lineageTag: bf7e6971-cbb1-475b-924c-979a0a3472aa
+		lineageTag: 7d2d40e1-27dd-4e79-bdb6-7dce3e920917
 		summarizeBy: none
 		sourceColumn: nulos
 
@@ -43,7 +43,7 @@ table CalidadDatos
 	column pct_nulos
 		dataType: double
 		formatString: 0.0
-		lineageTag: 2fc4ab8e-1f5b-4aa0-b74b-e905a393a025
+		lineageTag: 69def19b-40c7-4d58-8f3a-7f2e2e85be4a
 		summarizeBy: none
 		sourceColumn: pct_nulos
 

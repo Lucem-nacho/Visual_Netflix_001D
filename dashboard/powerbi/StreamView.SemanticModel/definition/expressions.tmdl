@@ -1,5 +1,5 @@
-expression CarpetaDatos = "C:\Users\Usuario\Desktop\Visual\Visual_Netflix_001D\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 9f225dfa-12a2-4d74-a497-f76da05746ca
+expression CarpetaDatos = "C:\Users\Usuario\Desktop\Cosas de clases\Visual\Visual_Netflix_001D\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: e5707ac6-81b9-4ea6-9449-5603d815e3a4
 
 	annotation PBI_ResultType = Text
 

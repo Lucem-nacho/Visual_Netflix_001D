@@ -125,6 +125,13 @@
                   "Value": "8L"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
             }
           }
         }
@@ -449,7 +456,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barras agrupadas con la cantidad de contenidos por género en películas y series'"
+                  "Value": "'Barras por género. Drama y Comedia son los géneros con más títulos en películas y series; Suspenso y Terror solo existen en películas.'"
                 }
               }
             }

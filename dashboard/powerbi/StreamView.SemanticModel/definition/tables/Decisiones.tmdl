@@ -1,10 +1,10 @@
 table Decisiones
-	lineageTag: 39333571-3525-4bd2-afe8-6490099cb201
+	lineageTag: a9051f20-4e7f-406b-a2a0-2986a81f6873
 
 	column orden
 		dataType: int64
 		isHidden
-		lineageTag: 534f0837-9763-4844-95b0-e61bd9455b5b
+		lineageTag: f2d41657-cf6d-4bbd-9505-791aa0a72b42
 		summarizeBy: none
 		sourceColumn: orden
 
@@ -12,7 +12,7 @@ table Decisiones
 
 	column tema
 		dataType: string
-		lineageTag: 9d7f1ee5-e23f-4451-a7b7-c992ce125258
+		lineageTag: 65da1d41-d294-47b6-8301-18bbb3f8c84f
 		summarizeBy: none
 		sourceColumn: tema
 		sortByColumn: orden
@@ -21,7 +21,7 @@ table Decisiones
 
 	column hallazgo
 		dataType: string
-		lineageTag: bead9d95-3847-4180-b93c-b3b6fa73f9ad
+		lineageTag: f395959f-f252-4b27-baf1-747a39f8dd48
 		summarizeBy: none
 		sourceColumn: hallazgo
 
@@ -29,7 +29,7 @@ table Decisiones
 
 	column decision
 		dataType: string
-		lineageTag: f8a9c107-eb87-4dff-a757-d8cb104e5619
+		lineageTag: 0a34d5e0-4544-4420-ae40-e60577e64528
 		summarizeBy: none
 		sourceColumn: decision
 

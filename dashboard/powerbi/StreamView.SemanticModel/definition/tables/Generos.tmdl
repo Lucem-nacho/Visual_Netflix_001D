@@ -1,26 +1,26 @@
 table Generos
-	lineageTag: 668e5e22-153f-4435-9870-66e060af8e8a
+	lineageTag: 54546eb6-a166-46f0-8989-808f54284944
 
 	measure 'Contenidos por género' = DISTINCTCOUNT(Generos[content_id])
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: 4c1239fe-f8fa-4e78-98eb-4f3ae9fab642
+		lineageTag: 153d2dc8-f5d2-4157-8b77-de72ef4fde8d
 
 	measure 'Géneros armonizados' = DISTINCTCOUNT(Generos[genero])
 		formatString: #,0
 		displayFolder: Catálogo
-		lineageTag: ce0dfc3a-2e92-481d-a34e-b560a5a0ecba
+		lineageTag: bbad3ff1-ef8c-43fd-9c67-05de19286acc
 
 	/// Percentil de popularidad mediano (dentro de su tipo) de los contenidos del género
 	measure 'Popularidad mediana del género' = MEDIAN(Generos[popularidad_percentil])
 		formatString: 0.0
 		displayFolder: Popularidad
-		lineageTag: af1eb8d8-9a58-45b6-b744-391813e1b684
+		lineageTag: 8a520676-0ae5-4f2f-a12a-384b59d3f4b0
 
 	column content_id
 		dataType: string
 		isHidden
-		lineageTag: c32e84f5-b890-47b4-a86b-82d37a1d0eb1
+		lineageTag: eb51c95c-5557-47bd-9353-5d646bb2d005
 		summarizeBy: none
 		sourceColumn: content_id
 
@@ -28,7 +28,7 @@ table Generos
 
 	column genero
 		dataType: string
-		lineageTag: 6e850583-799b-4d8f-8942-96f346c8b674
+		lineageTag: eceacaee-3ff0-487c-ae15-4c799731982b
 		summarizeBy: none
 		sourceColumn: genero
 
@@ -37,7 +37,7 @@ table Generos
 	column popularidad_percentil
 		dataType: double
 		formatString: 0.0
-		lineageTag: 8c4ff9e8-b65c-4fd9-ac25-9bb31de2b13c
+		lineageTag: d005bf5f-8848-425f-9215-488bf66c364a
 		summarizeBy: none
 		sourceColumn: popularidad_percentil
 

@@ -4,10 +4,10 @@
   "position": {
     "x": 636,
     "y": 480,
-    "z": 14000,
+    "z": 13000,
     "height": 224,
     "width": 620,
-    "tabOrder": 14000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "tableEx",
@@ -395,7 +395,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla con los diez contenidos más populares de cada tipo y su valoración'"
+                  "Value": "'Tabla de los 10 títulos más populares de cada tipo. 7 de las 10 películas tienen valoración de 7 o más; ninguna de las 10 series.'"
                 }
               }
             }
